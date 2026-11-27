@@ -1,1 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
+<!-- ===================== SEO ===================== -->
+<title>RS FREE VPN — Fast • Secure • Unblock</title>
+<meta name="description" content="RS FREE VPN is a modern VPN application for Android with a simple one-tap connection, multiple server locations, real-time status and a premium 3D interface." />
+<meta name="keywords" content="RS FREE VPN, free VPN, Android VPN, APK, secure browsing, VPN app" />
+<meta name="author" content="RS FREE VPN" />
+<meta name="theme-color" content="#02060B" id="metaThemeColor" />
+<link rel="canonical" href="./" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RS FREE VPN" />
+<meta property="og:title" content="RS FREE VPN — Fast • Secure • Unblock" />
+<meta property="og:description" content="Experience a faster, more secure, and unrestricted internet with RS FREE VPN." />
+<meta property="og:image" content="" id="ogImage" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RS FREE VPN — Fast • Secure • Unblock" />
+<meta name="twitter:description" content="Experience a faster, more secure, and unrestricted internet with RS FREE VPN." />
+
+<!-- Favicon (replaced by FAVICON_URL from CONFIG if provided) -->
+<link rel="icon" id="faviconLink" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2302060B'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%2300E5FF' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='7' ry='16' fill='none' stroke='%2300FF55' stroke-width='2'/%3E%3C/svg%3E" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* =========================================================
+   1. DESIGN TOKENS / THEMES
+   ========================================================= */
+:root{
+  --bg:#02060B;
+  --bg-2:#041321;
+  --surface:rgba(255,255,255,.045);
+  --surface-2:rgba(255,255,255,.075);
+  --border:rgba(255,255,255,.10);
+  --border-strong:rgba(255,255,255,.18);
+  --text:#FFFFFF;
+  --muted:#8DA9BB;
+  --cyan:#00E5FF;
+  --blue:#00BFFF;
+  --green:#00FF55;
+  --header-bg:rgba(2,6,11,.74);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+  --shadow-sm:0 10px 30px rgba(0,0,0,.35);
+  --glow-cyan:0 0 30px rgba(0,229,255,.35);
+  --radius:20px;
+  --maxw:1200px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#F2F8FD;
+  --bg-2:#E3F0FA;
+  --surface:rgba(255,255,255,.72);
+  --surface-2:rgba(255,255,255,.92);
+  --border:rgba(4,19,33,.10);
+  --border-strong:rgba(4,19,33,.18);
+  --text:#041321;
+  --muted:#4C6B80;
+  --header-bg:rgba(255,255,255,.78);
+  --shadow-lg:0 24px 60px rgba(9,42,66,.14);
+  --shadow-sm:0 10px 26px rgba(9,42,66,.10);
+  --glow-cyan:0 0 30px rgba(0,191,255,.25);
+  color-scheme:light;
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .5s var(--ease), color .5s var(--ease);
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 12% -8%, rgba(0,191,255,.20), transparent 45%),
+    radial-gradient(circle at 88% 2%, rgba(0,229,255,.14), transparent 42%),
+    radial-gradient(circle at 50% 105%, rgba(0,255,85,.08), transparent 48%);
+  transition:opacity .5s var(--ease);
+}
+[data-theme="light"] body::before{
+  background:
+    radial-gradient(circle at 12% -8%, rgba(0,191,255,.26), transparent 45%),
+    radial-gradient(circle at 88% 2%, rgba(0,229,255,.20), transparent 42%),
+    radial-gradient(circle at 50% 105%, rgba(0,255,85,.12), transparent 48%);
+}
+img{max-width:100%;display:block;border:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-family:'Outfit','Inter',sans-serif;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+::selection{background:rgba(0,229,255,.28);color:var(--text)}
+
+.container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:24px}
+section{padding:96px 0;position:relative}
+@media(max-width:768px){section{padding:70px 0}}
+
+.icon{width:22px;height:22px;flex:0 0 auto;stroke-width:1.8}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* =========================================================
+   3. BUTTONS
+   ========================================================= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.92rem 1.7rem;border-radius:14px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease),
+             background .28s var(--ease),border-color .28s var(--ease),color .28s var(--ease);
+  position:relative;overflow:hidden;
+}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.btn-primary{
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  color:#00131c;
+  box-shadow:0 12px 32px rgba(0,191,255,.34),inset 0 0 0 1px rgba(255,255,255,.22);
+}
+.btn-primary::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);
+  transform:translateX(-130%);transition:transform .7s var(--ease);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 46px rgba(0,191,255,.5)}
+.btn-primary:hover::after{transform:translateX(130%)}
+.btn-ghost{
+  background:var(--surface);border-color:var(--border);color:var(--text);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.btn-ghost:hover{transform:translateY(-3px);border-color:var(--cyan);color:var(--cyan);box-shadow:var(--glow-cyan)}
+.btn-green{
+  background:linear-gradient(135deg,var(--green),#00c9a7);
+  color:#00130a;
+  box-shadow:0 12px 32px rgba(0,255,85,.28);
+}
+.btn-green:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,255,85,.42)}
+.btn-sm{padding:.62rem 1.15rem;font-size:.86rem;border-radius:11px}
+.btn-lg{padding:1.1rem 2.3rem;font-size:1.02rem;border-radius:16px}
+.btn .icon{width:19px;height:19px}
+
+/* =========================================================
+   4. HEADER
+   ========================================================= */
+.site-header{
+  position:sticky;top:0;z-index:900;
+  border-bottom:1px solid transparent;
+  transition:background .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease);
+}
+.site-header.scrolled{
+  background:var(--header-bg);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
+  border-bottom-color:var(--border);
+  box-shadow:0 10px 34px rgba(0,0,0,.22);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;height:78px}
+
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand-logo{
+  width:44px;height:44px;border-radius:13px;overflow:hidden;flex:0 0 auto;
+  display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(0,229,255,.16),rgba(0,255,85,.10));
+  border:1px solid var(--border-strong);
+  box-shadow:0 0 22px rgba(0,229,255,.22);
+}
+.brand-logo img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-family:'Outfit',sans-serif;font-size:1.05rem;letter-spacing:.3px}
+.brand-text small{font-size:.66rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{
+  padding:.55rem .85rem;border-radius:10px;font-size:.92rem;font-weight:500;color:var(--muted);
+  transition:color .25s,background .25s;position:relative;
+}
+.nav a:hover{color:var(--text);background:var(--surface)}
+.nav a.active{color:var(--cyan)}
+.nav a.active::after{
+  content:"";position:absolute;left:50%;bottom:2px;transform:translateX(-50%);
+  width:16px;height:2px;border-radius:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan);
+}
+.nav-download{display:none}
+
+.header-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.theme-toggle{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid var(--border);background:var(--surface);color:var(--muted);
+  transition:.3s var(--ease);
+}
+.theme-toggle:hover{color:var(--cyan);border-color:var(--cyan);transform:rotate(-12deg)}
+.theme-toggle .icon{width:19px;height:19px}
+[data-theme="dark"] .icon-sun{display:block}
+[data-theme="dark"] .icon-moon{display:none}
+[data-theme="light"] .icon-sun{display:none}
+[data-theme="light"] .icon-moon{display:block}
+
+.hamburger{
+  display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--border);
+  background:var(--surface);place-items:center;gap:5px;flex-direction:column;
+}
+.hamburger span{
+  display:block;width:19px;height:2px;border-radius:2px;background:var(--text);
+  transition:transform .3s var(--ease),opacity .25s;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+@media(max-width:980px){
+  .nav{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;
+    background:var(--header-bg);
+    -webkit-backdrop-filter:blur(26px) saturate(160%);
+    backdrop-filter:blur(26px) saturate(160%);
+    border-bottom:1px solid var(--border);
+    padding:12px 20px 22px;
+    transform:translateY(-14px);opacity:0;pointer-events:none;
+    transition:transform .35s var(--ease),opacity .3s var(--ease);
+    box-shadow:var(--shadow-lg);
+  }
+  .nav.open{transform:translateY(0);opacity:1;pointer-events:auto}
+  .nav a{padding:.85rem .9rem;font-size:1rem;border-radius:12px}
+  .nav a.active::after{display:none}
+  .nav-download{
+    display:inline-flex !important;margin-top:10px;
+    background:linear-gradient(135deg,var(--cyan),var(--blue));color:#00131c !important;
+    justify-content:center;font-weight:700;
+  }
+  .header-actions .header-dl{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:520px){
+  .brand-text small{display:none}
+  .brand-text strong{font-size:.96rem}
+  .brand-logo{width:38px;height:38px}
+  .header-inner{height:68px}
+}
+
+/* =========================================================
+   5. HERO
+   ========================================================= */
+.hero{padding:70px 0 90px;overflow:hidden}
+@media(max-width:768px){.hero{padding:44px 0 70px}}
+.hero-bg{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-size:cover;background-position:center;opacity:.28;
+  mask-image:radial-gradient(circle at 60% 40%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 60% 40%,#000 0%,transparent 72%);
+}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media(max-width:980px){.hero-inner{grid-template-columns:1fr;gap:30px;text-align:center}}
+
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.42rem .95rem;border-radius:999px;
+  font-size:.74rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--cyan);border:1px solid rgba(0,229,255,.35);
+  background:rgba(0,229,255,.08);margin-bottom:22px;
+}
+.badge::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);animation:pulseDot 2s infinite;
+}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+
+.hero h1{
+  font-size:clamp(2.3rem,5.2vw,4.1rem);
+  font-weight:800;letter-spacing:-.035em;margin-bottom:20px;
+}
+.grad{
+  background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--green));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.15rem);color:var(--muted);max-width:560px;margin-bottom:32px}
+@media(max-width:980px){.hero p.lead{margin-inline:auto}}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+@media(max-width:980px){.hero-actions{justify-content:center}}
+
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;font-size:.9rem;color:var(--muted)}
+.trust li{display:flex;align-items:center;gap:.5rem}
+.trust .icon{width:17px;height:17px;color:var(--green)}
+@media(max-width:980px){.trust{justify-content:center}}
+
+/* Globe */
+.hero-visual{position:relative;display:grid;place-items:center;min-height:440px}
+@media(max-width:980px){.hero-visual{min-height:340px}}
+.globe-glow{
+  position:absolute;width:min(680px,118%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,255,.22) 0%,rgba(0,191,255,.09) 38%,transparent 68%);
+  filter:blur(14px);pointer-events:none;
+}
+#globeCanvasWrap{
+  position:relative;width:min(560px,100%);aspect-ratio:1;display:grid;place-items:center;
+  filter:drop-shadow(0 0 42px rgba(0,229,255,.30));
+}
+#globeCanvas{width:100%!important;height:100%!important;display:block}
+
+/* CSS fallback globe */
+.globe-fallback{display:none;position:relative;width:min(400px,86%);aspect-ratio:1;place-items:center}
+.globe-fallback.show{display:grid}
+.gf-sphere{
+  position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 28%,rgba(0,229,255,.34),transparent 52%),
+    radial-gradient(circle at 70% 74%,rgba(0,255,85,.20),transparent 55%),
+    radial-gradient(circle at 50% 50%,#06212f 0%,#03121d 72%);
+  border:1px solid rgba(0,229,255,.42);
+  box-shadow:inset 0 0 70px rgba(0,229,255,.30),0 0 60px rgba(0,229,255,.28);
+  overflow:hidden;
+}
+.gf-sphere::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,229,255,.18) 22px 23px),
+    repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,229,255,.14) 22px 23px);
+  animation:gfSpin 26s linear infinite;
+}
+@keyframes gfSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.gf-ring{
+  position:absolute;inset:-9%;border-radius:50%;
+  border:1px dashed rgba(0,255,85,.36);
+  animation:gfSpin 30s linear infinite reverse;
+}
+.gf-ring.two{inset:-19%;border-color:rgba(0,191,255,.30);animation-duration:44s}
+
+/* =========================================================
+   6. SECTION HEADINGS
+   ========================================================= */
+.section-head{max-width:720px;margin:0 auto 56px;text-align:center}
+.eyebrow{
+  display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:14px;
+}
+.section-head h2{font-size:clamp(1.8rem,3.6vw,2.7rem);margin-bottom:14px}
+.section-head p{color:var(--muted);font-size:1.02rem}
+
+/* =========================================================
+   7. CARDS / GLASS
+   ========================================================= */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  transition:transform .38s var(--ease),border-color .38s var(--ease),
+             box-shadow .38s var(--ease),background .38s var(--ease);
+}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(0,229,255,.42);
+  box-shadow:0 24px 54px rgba(0,191,255,.16);
+}
+
+/* =========================================================
+   8. DOWNLOAD SECTION
+   ========================================================= */
+.dl-card{
+  position:relative;overflow:hidden;
+  padding:clamp(32px,5vw,64px);
+  text-align:center;
+  border-radius:28px;
+  background:
+    linear-gradient(150deg,rgba(0,229,255,.10),rgba(0,255,85,.05) 55%,transparent),
+    var(--surface);
+  border:1px solid rgba(0,229,255,.26);
+  box-shadow:var(--shadow-lg);
+}
+.dl-card::before{
+  content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  top:-260px;left:50%;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(0,229,255,.24),transparent 68%);
+  pointer-events:none;
+}
+.dl-card h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px;position:relative}
+.dl-card > p{color:var(--muted);max-width:600px;margin:0 auto 34px;position:relative}
+.dl-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:14px;margin-top:40px;position:relative;
+}
+.dl-meta-item{
+  padding:18px 14px;border-radius:14px;
+  background:var(--surface-2);border:1px solid var(--border);
+}
+.dl-meta-item span{
+  display:block;font-size:.68rem;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--muted);font-weight:700;margin-bottom:6px;
+}
+.dl-meta-item strong{font-family:'Outfit',sans-serif;font-size:1.02rem;font-weight:600;word-break:break-word}
+.dl-note{
+  margin-top:26px;font-size:.82rem;color:var(--muted);
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.dl-note .icon{width:16px;height:16px;color:var(--cyan)}
+
+/* =========================================================
+   9. SCREENSHOTS
+   ========================================================= */
+.shots-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:24px;
+}
+.shot{
+  position:relative;cursor:pointer;border-radius:26px;padding:9px;
+  background:linear-gradient(160deg,rgba(0,229,255,.30),rgba(0,255,85,.12) 60%,transparent);
+  border:1px solid var(--border);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+}
+.shot:hover{transform:translateY(-9px) scale(1.015);box-shadow:0 26px 60px rgba(0,191,255,.24)}
+.shot:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.shot-frame{
+  border-radius:20px;overflow:hidden;background:var(--bg-2);
+  aspect-ratio:9/17.5;
+  display:grid;place-items:center;position:relative;
+  border:1px solid var(--border);
+}
+.shot-frame img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.shot:hover .shot-frame img{transform:scale(1.05)}
+.shot-cap{
+  position:absolute;left:14px;bottom:14px;right:14px;
+  font-size:.74rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--cyan);
+  background:rgba(2,6,11,.66);border:1px solid rgba(0,229,255,.28);
+  padding:.32rem .7rem;border-radius:8px;text-align:center;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;transform:translateY(6px);transition:.35s var(--ease);
+}
+.shot:hover .shot-cap{opacity:1;transform:translateY(0)}
+
+.shot-placeholder{
+  width:100%;height:100%;display:grid;place-items:center;gap:10px;
+  padding:20px;text-align:center;
+  background:
+    repeating-linear-gradient(135deg,rgba(0,229,255,.045) 0 12px,transparent 12px 24px),
+    linear-gradient(160deg,#06202f,#031019);
+}
+[data-theme="light"] .shot-placeholder{
+  background:
+    repeating-linear-gradient(135deg,rgba(0,191,255,.07) 0 12px,transparent 12px 24px),
+    linear-gradient(160deg,#dbeeff,#eef7ff);
+}
+.shot-placeholder .icon{width:44px;height:44px;color:var(--cyan);opacity:.55;stroke-width:1.3}
+.shot-placeholder span{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.4px;line-height:1.5}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
+  background:rgba(2,6,11,.92);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease);padding:24px;
+}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lb-body{position:relative;display:grid;place-items:center;gap:16px;max-width:min(460px,92vw)}
+.lb-img{
+  max-height:78vh;width:auto;max-width:100%;border-radius:20px;
+  border:1px solid rgba(0,229,255,.34);
+  box-shadow:0 0 70px rgba(0,229,255,.26);
+  transform:scale(.94);transition:transform .38s var(--ease);
+  object-fit:contain;
+}
+.lightbox.open .lb-img{transform:scale(1)}
+.lb-cap{font-size:.85rem;color:#8DA9BB;letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+.lb-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);color:#fff;
+  transition:.28s var(--ease);
+}
+.lb-btn:hover{background:rgba(0,229,255,.20);border-color:var(--cyan);color:var(--cyan)}
+.lb-btn.prev{left:-70px}
+.lb-btn.next{right:-70px}
+@media(max-width:680px){
+  .lb-btn.prev{left:6px}
+  .lb-btn.next{right:6px}
+  .lb-btn{width:42px;height:42px;background:rgba(2,6,11,.72)}
+}
+.lb-close{
+  position:absolute;top:-56px;right:0;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.20);color:#fff;transition:.28s var(--ease);
+}
+.lb-close:hover{background:rgba(255,60,60,.24);border-color:#ff5c5c;color:#ff8080}
+
+/* =========================================================
+   10. FEATURES
+   ========================================================= */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.feature{
+  padding:28px 26px;position:relative;overflow:hidden;
+}
+.feature::after{
+  content:"";position:absolute;top:-60px;right:-60px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,255,.20),transparent 70%);
+  opacity:0;transition:opacity .45s var(--ease);pointer-events:none;
+}
+.feature:hover::after{opacity:1}
+.feature-ico{
+  width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;
+  background:linear-gradient(145deg,rgba(0,229,255,.20),rgba(0,255,85,.08));
+  border:1px solid rgba(0,229,255,.28);color:var(--cyan);
+  box-shadow:0 0 22px rgba(0,229,255,.16);
+  transition:.4s var(--ease);
+}
+.feature:hover .feature-ico{
+  transform:translateY(-3px) rotate(-6deg) scale(1.06);
+  color:var(--green);border-color:rgba(0,255,85,.42);
+  box-shadow:0 0 28px rgba(0,255,85,.26);
+}
+.feature h3{font-size:1.06rem;margin-bottom:8px}
+.feature p{font-size:.9rem;color:var(--muted);line-height:1.62}
+
+/* =========================================================
+   11. SERVERS
+   ========================================================= */
+.servers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
+.server{
+  display:flex;align-items:center;gap:14px;padding:20px 22px;
+}
+.server-flag{
+  font-size:1.85rem;line-height:1;flex:0 0 auto;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));
+}
+.server-info{display:flex;flex-direction:column;min-width:0}
+.server-info strong{font-family:'Outfit',sans-serif;font-size:.98rem;font-weight:600;letter-spacing:.2px}
+.server-info span{font-size:.72rem;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;font-weight:600}
+.server-dot{
+  margin-left:auto;width:8px;height:8px;border-radius:50%;flex:0 0 auto;
+  background:var(--cyan);box-shadow:0 0 12px var(--cyan);opacity:.85;
+}
+.server-note{
+  margin-top:28px;text-align:center;font-size:.82rem;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;
+}
+.server-note .icon{width:16px;height:16px;color:var(--cyan);flex:0 0 auto}
+
+/* =========================================================
+   12. APP INFO
+   ========================================================= */
+.info-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:820px){.info-wrap{grid-template-columns:1fr}}
+.info-card{padding:34px 32px}
+.info-card h3{font-size:1.22rem;margin-bottom:22px;display:flex;align-items:center;gap:.65rem}
+.info-card h3 .icon{color:var(--cyan);width:22px;height:22px}
+.info-list{list-style:none;display:flex;flex-direction:column;gap:0}
+.info-list li{
+  display:flex;justify-content:space-between;gap:18px;align-items:baseline;
+  padding:13px 0;border-bottom:1px dashed var(--border);font-size:.92rem;
+}
+.info-list li:last-child{border-bottom:0}
+.info-list .k{color:var(--muted)}
+.info-list .v{font-weight:600;text-align:right;word-break:break-word;font-family:'Outfit',sans-serif}
+
+/* =========================================================
+   13. HOW TO USE
+   ========================================================= */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;position:relative}
+.step{padding:30px 24px;position:relative;text-align:center}
+.step-num{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-family:'Outfit',sans-serif;font-weight:800;font-size:.86rem;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));color:#00131c;
+  box-shadow:0 0 22px rgba(0,229,255,.5);
+}
+.step-ico{
+  width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin:14px auto 18px;
+  background:linear-gradient(145deg,rgba(0,229,255,.16),rgba(0,255,85,.07));
+  border:1px solid rgba(0,229,255,.26);color:var(--cyan);
+}
+.step-ico .icon{width:26px;height:26px}
+.step h3{font-size:1rem;margin-bottom:8px}
+.step p{font-size:.87rem;color:var(--muted)}
+
+/* =========================================================
+   14. WHY US
+   ========================================================= */
+.why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+@media(max-width:900px){.why-wrap{grid-template-columns:1fr;gap:34px}}
+.why-copy h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:18px}
+.why-copy > p{color:var(--muted);margin-bottom:26px;font-size:1.02rem}
+.why-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.why-list li{display:flex;gap:.85rem;align-items:flex-start;font-size:.94rem;color:var(--muted)}
+.why-list .icon{color:var(--green);width:20px;height:20px;margin-top:3px;flex:0 0 auto}
+.why-list strong{color:var(--text);font-weight:600}
+.why-visual{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.why-tile{
+  padding:24px 20px;border-radius:18px;text-align:center;
+  background:var(--surface);border:1px solid var(--border);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:.38s var(--ease);
+}
+.why-tile:hover{transform:translateY(-5px);border-color:rgba(0,229,255,.42);box-shadow:0 18px 40px rgba(0,191,255,.16)}
+.why-tile .icon{width:26px;height:26px;color:var(--cyan);margin:0 auto 12px}
+.why-tile strong{display:block;font-family:'Outfit',sans-serif;font-size:.95rem;margin-bottom:4px}
+.why-tile span{font-size:.76rem;color:var(--muted)}
+
+/* =========================================================
+   15. FAQ
+   ========================================================= */
+.faq-list{max-width:840px;margin-inline:auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{
+  border-radius:16px;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border);
+  transition:border-color .3s var(--ease),background .3s var(--ease);
+}
+.faq-item.open{border-color:rgba(0,229,255,.42);background:var(--surface-2)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 24px;text-align:left;font-size:.98rem;font-weight:600;
+  font-family:'Outfit',sans-serif;transition:color .25s;
+}
+.faq-q:hover{color:var(--cyan)}
+.faq-q .chev{
+  width:20px;height:20px;color:var(--cyan);flex:0 0 auto;
+  transition:transform .38s var(--ease);
+}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .42s var(--ease)}
+.faq-a-inner{padding:0 24px 22px;color:var(--muted);font-size:.92rem;line-height:1.72}
+
+/* =========================================================
+   16. CONTACT
+   ========================================================= */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1000px;margin-inline:auto}
+.contact-card{
+  padding:32px 24px;text-align:center;display:flex;flex-direction:column;
+  align-items:center;gap:12px;cursor:pointer;
+}
+.contact-card .ico{
+  width:56px;height:56px;border-radius:17px;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(0,229,255,.18),rgba(0,255,85,.07));
+  border:1px solid rgba(0,229,255,.28);color:var(--cyan);
+  transition:.4s var(--ease);
+}
+.contact-card:hover .ico{color:var(--green);border-color:rgba(0,255,85,.42);box-shadow:0 0 26px rgba(0,255,85,.24);transform:translateY(-3px)}
+.contact-card strong{font-family:'Outfit',sans-serif;font-size:1rem}
+.contact-card span{font-size:.82rem;color:var(--muted)}
+.contact-empty{
+  text-align:center;color:var(--muted);font-size:.9rem;padding:20px;
+  max-width:560px;margin-inline:auto;
+}
+
+/* =========================================================
+   17. FOOTER
+   ========================================================= */
+.site-footer{
+  border-top:1px solid var(--border);
+  padding:64px 0 30px;
+  background:linear-gradient(180deg,transparent,rgba(0,191,255,.05));
+  position:relative;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:38px;margin-bottom:48px;
+}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr;gap:28px}}
+.footer-brand p{color:var(--muted);font-size:.9rem;margin-top:16px;max-width:340px}
+.footer-col h4{
+  font-family:'Outfit',sans-serif;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text);margin-bottom:18px;font-weight:700;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer-col a{color:var(--muted);font-size:.9rem;transition:color .25s,transform .25s;display:inline-block}
+.footer-col a:hover{color:var(--cyan);transform:translateX(3px)}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:26px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  font-size:.84rem;color:var(--muted);
+}
+.footer-bottom .made{display:flex;align-items:center;gap:.45rem}
+.footer-bottom .made .icon{width:15px;height:15px;color:var(--green)}
+
+/* =========================================================
+   18. TOAST
+   ========================================================= */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,140%);
+  z-index:3000;max-width:min(460px,92vw);
+  padding:15px 22px;border-radius:14px;
+  background:rgba(4,19,33,.96);border:1px solid rgba(0,229,255,.42);
+  color:#EAF7FF;font-size:.9rem;font-weight:500;text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 34px rgba(0,229,255,.18);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:transform .45s var(--ease),opacity .35s var(--ease);
+  opacity:0;pointer-events:none;line-height:1.5;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* =========================================================
+   19. REVEAL ANIMATIONS
+   ========================================================= */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* =========================================================
+   20. REDUCED MOTION
+   ========================================================= */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     SVG ICON SPRITE
+     ========================================================= -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3 3 21"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M3 3l6 6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></symbol>
+</svg>
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="RS FREE VPN home">
+      <span class="brand-logo"><img id="brandLogo" alt="RS FREE VPN logo" width="44" height="44" /></span>
+      <span class="brand-text">
+        <strong>RS FREE VPN</strong>
+        <small>Fast • Secure • Unblock</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#servers">Servers</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="#download" class="nav-download">Download APK</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm header-dl js-download" href="#download">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        Download APK
+      </a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- =========================================================
+       HERO
+       ========================================================= -->
+  <section class="hero" id="home">
+    <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="badge">Premium VPN Application</span>
+        <h1>Your Internet. <span class="grad">Your Freedom.</span></h1>
+        <p class="lead">Experience a faster, more secure, and unrestricted internet with RS FREE VPN.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg js-download" href="#download">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Download APK
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#features">
+            <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>
+            Explore Features
+          </a>
+        </div>
+
+        <ul class="trust">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Fast Connection</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Secure Browsing</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Easy to Use</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="globe-glow" aria-hidden="true"></div>
+        <div id="globeCanvasWrap">
+          <canvas id="globeCanvas" aria-label="Animated 3D globe showing server locations" role="img"></canvas>
+        </div>
+        <div class="globe-fallback" id="globeFallback" aria-hidden="true">
+          <div class="gf-sphere"></div>
+          <div class="gf-ring"></div>
+          <div class="gf-ring two"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DOWNLOAD
+       ========================================================= -->
+  <section id="download">
+    <div class="container">
+      <div class="dl-card reveal">
+        <h2>Download RS FREE VPN</h2>
+        <p>Get started with RS FREE VPN and enjoy a simple, modern VPN experience.</p>
+
+        <a class="btn btn-primary btn-lg js-download" id="mainDownloadBtn" href="#">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          Download APK
+        </a>
+
+        <div class="dl-meta">
+          <div class="dl-meta-item"><span>Platform</span><strong id="metaPlatform">Android</strong></div>
+          <div class="dl-meta-item"><span>File Type</span><strong>APK</strong></div>
+          <div class="dl-meta-item"><span>Version</span><strong id="metaVersion">—</strong></div>
+          <div class="dl-meta-item"><span>File Size</span><strong id="metaSize">—</strong></div>
+          <div class="dl-meta-item"><span>Last Updated</span><strong id="metaUpdated">—</strong></div>
+        </div>
+
+        <div class="dl-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          <span id="dlNoteText">Download the official RS FREE VPN Android application.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREENSHOTS
+       ========================================================= -->
+  <section id="screenshots">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Gallery</span>
+        <h2>Explore RS FREE VPN</h2>
+        <p>Take a closer look at the RS FREE VPN experience.</p>
+      </div>
+      <div class="shots-grid" id="shotsGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FEATURES
+       ========================================================= -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2>Everything You Need in One App</h2>
+        <p>A clean, modern interface with the tools that make connecting simple.</p>
+      </div>
+      <div class="features-grid" id="featuresGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SERVERS
+       ========================================================= -->
+  <section id="servers">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Locations</span>
+        <h2>Choose Your Connection</h2>
+        <p>A growing list of server locations across different regions.</p>
+      </div>
+      <div class="servers-grid" id="serversGrid"></div>
+      <p class="server-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <span>Server locations are shown for information only. Availability may vary by app version and region.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APP INFORMATION
+       ========================================================= -->
+  <section id="app-info">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Details</span>
+        <h2>Application Information</h2>
+        <p>Everything you need to know before installing RS FREE VPN.</p>
+      </div>
+      <div class="info-wrap">
+        <div class="card info-card reveal">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> App Overview</h3>
+          <ul class="info-list">
+            <li><span class="k">Application Name</span><span class="v" id="infoName">RS FREE VPN</span></li>
+            <li><span class="k">Category</span><span class="v" id="infoCategory">—</span></li>
+            <li><span class="k">Platform</span><span class="v" id="infoPlatform">Android</span></li>
+            <li><span class="k">Supported Android</span><span class="v" id="infoAndroid">—</span></li>
+          </ul>
+        </div>
+        <div class="card info-card reveal" style="transition-delay:.08s">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Release Info</h3>
+          <ul class="info-list">
+            <li><span class="k">Current Version</span><span class="v" id="infoVersion">—</span></li>
+            <li><span class="k">APK File Size</span><span class="v" id="infoSize">—</span></li>
+            <li><span class="k">Latest Update</span><span class="v" id="infoUpdated">—</span></li>
+            <li><span class="k">File Format</span><span class="v">APK</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HOW TO USE
+       ========================================================= -->
+  <section id="how-to">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Getting Started</span>
+        <h2>How to Use RS FREE VPN</h2>
+        <p>Five simple steps to get connected.</p>
+      </div>
+      <div class="steps" id="stepsGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       WHY RS FREE VPN
+       ========================================================= -->
+  <section id="why">
+    <div class="container">
+      <div class="why-wrap">
+        <div class="why-copy reveal">
+          <span class="eyebrow">About Us</span>
+          <h2>Why Choose RS FREE VPN?</h2>
+          <p>RS FREE VPN brings a modern interface and a simple VPN experience together.</p>
+          <ul class="why-list">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              <span><strong>Clean, modern design.</strong> A focused interface that keeps connecting simple.</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              <span><strong>One-tap connection.</strong> Start and stop your connection with a single tap.</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              <span><strong>Multiple locations.</strong> Browse a range of server locations and switch freely.</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              <span><strong>Live connection info.</strong> See your status, ping and transfer speeds in real time.</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              <span><strong>Free to download.</strong> Get the APK directly from the official website.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="why-visual reveal">
+          <div class="why-tile">
+            <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>
+            <strong>One Tap</strong><span>Quick connect</span>
+          </div>
+          <div class="why-tile">
+            <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+            <strong>Global</strong><span>Multiple locations</span>
+          </div>
+          <div class="why-tile">
+            <svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>
+            <strong>Live Stats</strong><span>Ping &amp; speed</span>
+          </div>
+          <div class="why-tile">
+            <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <strong>Themes</strong><span>Dark &amp; light</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FAQ
+       ========================================================= -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Support</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Answers to the questions we hear most often.</p>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTACT
+       ========================================================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Contact</span>
+        <h2>Need Help?</h2>
+        <p>Our support channels are listed below. Reach out anytime.</p>
+      </div>
+      <div class="contact-grid" id="contactGrid"></div>
+      <p class="contact-empty" id="contactEmpty" hidden>
+        Support links are being set up. Please check back soon.
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="RS FREE VPN home">
+          <span class="brand-logo"><img id="footerLogo" alt="RS FREE VPN logo" width="44" height="44" /></span>
+          <span class="brand-text">
+            <strong>RS FREE VPN</strong>
+            <small>Fast • Secure • Unblock</small>
+          </span>
+        </a>
+        <p>A premium VPN application for Android with a modern cyber security experience, fast connectivity and a simple one-tap connection.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#servers">Servers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#download" class="js-download">Download</a></li>
+          <li><a href="#how-to">How to Use</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#" id="footerPrivacy">Privacy Policy</a></li>
+          <li><a href="#" id="footerTerms">Terms &amp; Conditions</a></li>
+          <li><a href="#" id="footerSupport">Support</a></li>
+          <li><a href="#" id="footerTelegram">Telegram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> RS FREE VPN. All Rights Reserved.</span>
+      <span class="made">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        Built for a safer browsing experience
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     LIGHTBOX
+     ========================================================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
+  <div class="lb-body">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close preview">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <img class="lb-img" id="lbImg" alt="" />
+    <span class="lb-cap" id="lbCap"></span>
+    <button class="lb-btn prev" id="lbPrev" type="button" aria-label="Previous screenshot">
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+    </button>
+    <button class="lb-btn next" id="lbNext" type="button" aria-label="Next screenshot">
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================================
+   ██  RS FREE VPN — CONFIGURATION SECTION  ██
+   ----------------------------------------------------------------------------
+   এখানে শুধু নিচের ভ্যালুগুলো পরিবর্তন করুন। বাকি সব কোড স্বয়ংক্রিয়ভাবে
+   আপডেট হয়ে যাবে। খালি স্ট্রিং ("") দিলে সুন্দর ডিফল্ট ডিজাইন দেখাবে।
+   ============================================================================ */
+
+const CONFIG = {
+
+  /* ---------- BRAND ASSETS ---------- */
+  LOGO_URL: "",                 // আপনার লোগো ইমেজের লিংক (যেমন: https://site.com/logo.png)
+  FAVICON_URL: "",              // আপনার ফ্যাভিকন লিংক (যেমন: https://site.com/favicon.png)
+
+  /* ---------- DOWNLOAD ---------- */
+  APK_DOWNLOAD_URL: "",         // আপনার APK ফাইলের সরাসরি ডাউনলোড লিংক (Google Drive / MediaFire / নিজের সার্ভার)
+                                // খালি থাকলে ডাউনলোড বাটনে ক্লিক করলে "লিংক যুক্ত করা হয়নি" বার্তা দেখাবে।
+
+  /* ---------- APP SCREENSHOTS (৬টি স্লট) ---------- */
+  APP_SCREENSHOT_1_URL: "",     // স্ক্রিনশট ১ — ইমেজ লিংক
+  APP_SCREENSHOT_2_URL: "",     // স্ক্রিনশট ২ — ইমেজ লিংক
+  APP_SCREENSHOT_3_URL: "",     // স্ক্রিনশট ৩ — ইমেজ লিংক
+  APP_SCREENSHOT_4_URL: "",     // স্ক্রিনশট ৪ — ইমেজ লিংক
+  APP_SCREENSHOT_5_URL: "",     // স্ক্রিনশট ৫ — ইমেজ লিংক
+  APP_SCREENSHOT_6_URL: "",     // স্ক্রিনশট ৬ — ইমেজ লিংক
+
+  /* ---------- HERO ---------- */
+  HERO_BACKGROUND_URL: "",      // হিরো সেকশনের ব্যাকগ্রাউন্ড ইমেজ লিংক (ঐচ্ছিক)
+
+  /* ---------- SUPPORT & LEGAL LINKS ---------- */
+  SUPPORT_URL: "",              // সাপোর্ট / হেল্প সেন্টার লিংক
+  TELEGRAM_URL: "",             // টেলিগ্রাম চ্যানেল / গ্রুপ লিংক (যেমন: https://t.me/yoursupport)
+  PRIVACY_POLICY_URL: "",       // প্রাইভেসি পলিসি পেজ লিংক
+  TERMS_URL: "",                // টার্মস অ্যান্ড কন্ডিশনস পেজ লিংক
+  CONTACT_URL: "",              // কন্টাক্ট পেজ / ইমেইল লিংক (যেমন: mailto:you@mail.com)
+
+  /* ---------- APP INFORMATION ---------- */
+  APP_NAME: "RS FREE VPN",      // অ্যাপের নাম
+  APP_CATEGORY: "Tools",        // অ্যাপ ক্যাটাগরি
+  APP_PLATFORM: "Android",      // প্ল্যাটফর্ম
+  APP_VERSION: "1.0.0",         // বর্তমান ভার্সন
+  APK_FILE_SIZE: "",            // APK ফাইল সাইজ (যেমন: "18.4 MB") — খালি রাখলে "—" দেখাবে
+  SUPPORTED_ANDROID: "",        // সাপোর্টেড অ্যান্ড্রয়েড ভার্সন (যেমন: "Android 7.0+") — খালি রাখলে "—"
+  LAST_UPDATED: "",             // সর্বশেষ আপডেট তারিখ (যেমন: "January 15, 2026") — খালি রাখলে "—"
+
+  /* ---------- DOWNLOAD NOTE ---------- */
+  DOWNLOAD_NOTE: "Download the official RS FREE VPN Android application."
+};
+
+/* ============================================================================
+   ██  SERVER LOCATIONS LIST  ██
+   ----------------------------------------------------------------------------
+   দেশ যোগ / বাদ দিতে নিচের অ্যারে এডিট করুন।
+   lat / lon = ম্যাপে পিন বসানোর জন্য (গ্লোবের উপর)।
+   ============================================================================ */
+
+const SERVER_LOCATIONS = [
+  { country: "Japan",          flag: "🇯🇵", lat: 36.20,  lon: 138.20 },
+  { country: "Singapore",      flag: "🇸🇬", lat: 1.35,   lon: 103.80 },
+  { country: "United States",  flag: "🇺🇸", lat: 37.10,  lon: -95.70 },
+  { country: "United Kingdom", flag: "🇬🇧", lat: 55.40,  lon: -3.40  },
+  { country: "Germany",        flag: "🇩🇪", lat: 51.20,  lon: 10.40  },
+  { country: "Netherlands",    flag: "🇳🇱", lat: 52.10,  lon: 5.30   },
+  { country: "Canada",         flag: "🇨🇦", lat: 56.10,  lon: -106.30 },
+  { country: "France",         flag: "🇫🇷", lat: 46.20,  lon: 2.20   }
+];
+
+/* ============================================================================
+   ██  FEATURES LIST  ██
+   ============================================================================ */
+
+const FEATURES = [
+  { icon: "i-bolt",     title: "One-Tap VPN Connection",     desc: "Connect or disconnect instantly with a single tap — no complicated setup." },
+  { icon: "i-globe",    title: "Multiple Server Locations",  desc: "Browse a range of server locations across different regions." },
+  { icon: "i-sparkles", title: "Smart Server Selection",     desc: "The app helps you pick a server so you can get connected faster." },
+  { icon: "i-shield",   title: "Real-Time Connection Status",desc: "Always know whether you are connected, connecting, or disconnected." },
+  { icon: "i-activity", title: "Live Ping Monitoring",       desc: "Watch your connection latency update in real time while connected." },
+  { icon: "i-download", title: "Download Speed Monitoring",  desc: "See your current download throughput directly inside the app." },
+  { icon: "i-upload",   title: "Upload Speed Monitoring",    desc: "Track your upload speed alongside download speed at a glance." },
+  { icon: "i-cube",     title: "Modern 3D Interface",        desc: "A polished, three-dimensional interface designed for clarity and speed." },
+  { icon: "i-moon",     title: "Dark Theme",                 desc: "A deep AMOLED-friendly dark mode that is easy on the eyes." },
+  { icon: "i-sun",      title: "Light Theme",                desc: "Switch to a bright, clean light theme whenever you prefer." },
+  { icon: "i-swap",     title: "Easy Server Switching",      desc: "Change your server location in a couple of taps, anytime." },
+  { icon: "i-user",     title: "User-Friendly Interface",    desc: "A simple layout that anyone can use — no technical knowledge required." }
+];
+
+/* ============================================================================
+   ██  HOW TO USE STEPS  ██
+   ============================================================================ */
+
+const STEPS = [
+  { icon: "i-download", title: "Download the APK",     desc: "Get the RS FREE VPN APK file from this official website." },
+  { icon: "i-phone",    title: "Install the App",      desc: "Open the APK file and install it on your Android device." },
+  { icon: "i-globe",    title: "Select a Server",      desc: "Open the app and choose a server location from the list." },
+  { icon: "i-bolt",     title: "Tap Connect",          desc: "Press the Connect button and wait for the status to change." },
+  { icon: "i-shield",   title: "You're Connected",     desc: "Enjoy your VPN connection and browse as usual." }
+];
+
+/* ============================================================================
+   ██  FAQ LIST  ██
+   ============================================================================ */
+
+const FAQS = [
+  { q: "What is RS FREE VPN?",
+    a: "RS FREE VPN is a VPN application for Android that offers a simple one-tap connection, multiple server locations, and a modern interface with real-time connection information." },
+  { q: "How can I download RS FREE VPN?",
+    a: "Use the Download APK button on this website. It always points to the official APK link configured by the developer. If the download link has not been added yet, the button will show a notice instead." },
+  { q: "How do I install the APK?",
+    a: "Download the APK file, open it from your notification panel or file manager, and allow 'Install unknown apps' for your browser or file manager if Android asks for permission. Then tap Install and wait for the process to finish." },
+  { q: "How do I connect to a VPN server?",
+    a: "Open the RS FREE VPN app, choose a server location from the list, and tap the Connect button. The connection status indicator will update as the app connects." },
+  { q: "How can I change server locations?",
+    a: "Inside the app, open the server list and select a different location. The app will reconnect using your new selection." },
+  { q: "Does RS FREE VPN support Android?",
+    a: "Yes. RS FREE VPN is an Android application distributed as an APK file. iOS and desktop versions are not part of this release." },
+  { q: "How can I contact support?",
+    a: "Use the Contact section on this website. The Telegram and support links there take you to the official channels set up by the developer." },
+  { q: "How can I report a problem?",
+    a: "Please reach out through the support or Telegram channel listed in the Contact section. Include your device model, Android version, app version, and a short description of the issue." }
+];
+
+/* ============================================================================
+   ██  CONTACT / SUPPORT BUTTONS  ██
+   ----------------------------------------------------------------------------
+   url খালি থাকলে সেই বাটনটি স্বয়ংক্রিয়ভাবে লুকিয়ে যাবে।
+   ============================================================================ */
+
+const CONTACT_ITEMS = [
+  { key: "telegram", icon: "i-send",   title: "Telegram Support", desc: "Join our Telegram channel" },
+  { key: "contact",  icon: "i-mail",   title: "Contact Us",       desc: "Send us a message" },
+  { key: "support",  icon: "i-alert",  title: "Report a Problem", desc: "Tell us what went wrong" },
+  { key: "privacy",  icon: "i-shield", title: "Privacy Policy",   desc: "Read how we handle data" },
+  { key: "terms",    icon: "i-file",   title: "Terms & Conditions", desc: "Read the terms of use" }
+];
+
+/* ============================================================================
+   ██  APPLICATION LOGIC  ██
+   ============================================================================ */
+
+(function () {
+  "use strict";
+
+  /* ---------- Safe helpers ---------- */
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const val = (v) => (typeof v === "string" ? v.trim() : "");
+  const has = (v) => val(v).length > 0;
+  const dash = (v) => (has(v) ? val(v) : "—");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const DEFAULT_LOGO = "data:image/svg+xml," + encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>" +
+    "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>" +
+    "<stop offset='0' stop-color='%2300E5FF'/><stop offset='1' stop-color='%2300FF55'/></linearGradient></defs>" +
+    "<rect width='64' height='64' rx='16' fill='%2302060B'/>" +
+    "<circle cx='32' cy='32' r='15' fill='none' stroke='url(%23g)' stroke-width='3'/>" +
+    "<ellipse cx='32' cy='32' rx='6.5' ry='15' fill='none' stroke='%2300E5FF' stroke-width='2' opacity='.85'/>" +
+    "<path d='M17 32h30' stroke='%2300E5FF' stroke-width='2' opacity='.85'/>" +
+    "</svg>"
+  );
+
+  /* ---------- Toast ---------- */
+  let toastTimer = null;
+  function toast(message) {
+    const el = $("#toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 4000);
+  }
+
+  /* ============================================================
+     THEME
+     ============================================================ */
+  const THEME_KEY = "rs-free-vpn-theme";
+  const root = document.documentElement;
+
+  function readStoredTheme() {
+    try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+  }
+  function storeTheme(t) {
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* ignore */ }
+  }
+  function applyTheme(theme, persist) {
+    root.setAttribute("data-theme", theme);
+    const meta = $("#metaThemeColor");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#02060B" : "#F2F8FD");
+    if (persist) storeTheme(theme);
+  }
+
+  (function initTheme() {
+    const stored = readStoredTheme();
+    if (stored === "light" || stored === "dark") {
+      applyTheme(stored, false);
+    } else {
+      const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+      applyTheme(prefersLight ? "light" : "dark", false);
+    }
+  })();
+
+  const themeToggle = $("#themeToggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+    });
+  }
+
+  /* ============================================================
+     BRAND ASSETS
+     ============================================================ */
+  function setImage(imgEl, url, fallback) {
+    if (!imgEl) return;
+    imgEl.src = has(url) ? val(url) : fallback;
+    imgEl.onerror = function () {
+      this.onerror = null;
+      this.src = fallback;
+    };
+  }
+
+  setImage($("#brandLogo"), CONFIG.LOGO_URL, DEFAULT_LOGO);
+  setImage($("#footerLogo"), CONFIG.LOGO_URL, DEFAULT_LOGO);
+
+  if (has(CONFIG.FAVICON_URL)) {
+    const fav = $("#faviconLink");
+    if (fav) fav.setAttribute("href", val(CONFIG.FAVICON_URL));
+  }
+  if (has(CONFIG.LOGO_URL)) {
+    const og = $("#ogImage");
+    if (og) og.setAttribute("content", val(CONFIG.LOGO_URL));
+  }
+  if (has(CONFIG.HERO_BACKGROUND_URL)) {
+    const bg = $("#heroBg");
+    if (bg) bg.style.backgroundImage = 'url("' + val(CONFIG.HERO_BACKGROUND_URL) + '")';
+  }
+
+  /* ============================================================
+     DOWNLOAD HANDLING
+     ============================================================ */
+  const apkUrl = val(CONFIG.APK_DOWNLOAD_URL);
+
+  function bindDownload(el) {
+    if (!el) return;
+    if (has(apkUrl)) {
+      el.setAttribute("href", apkUrl);
+      el.setAttribute("rel", "noopener");
+      el.setAttribute("download", "");
+    } else {
+      el.setAttribute("href", "#");
+      el.setAttribute("role", "button");
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        toast("The APK download link has not been added yet. Please check back soon.");
+      });
+    }
+  }
+
+  $$(".js-download").forEach(bindDownload);
+  bindDownload($("#mainDownloadBtn"));
+
+  /* Download metadata */
+  $("#metaVersion").textContent = dash(CONFIG.APP_VERSION);
+  $("#metaSize").textContent    = dash(CONFIG.APK_FILE_SIZE);
+  $("#metaUpdated").textContent = dash(CONFIG.LAST_UPDATED);
+  $("#metaPlatform").textContent = has(CONFIG.APP_PLATFORM) ? val(CONFIG.APP_PLATFORM) : "Android";
+
+  const noteEl = $("#dlNoteText");
+  if (noteEl) {
+    noteEl.textContent = has(CONFIG.DOWNLOAD_NOTE)
+      ? val(CONFIG.DOWNLOAD_NOTE)
+      : (has(apkUrl)
+          ? "Download the official RS FREE VPN Android application."
+          : "The download link has not been added yet. Please check back soon.");
+  }
+
+  /* App info list */
+  $("#infoName").textContent     = has(CONFIG.APP_NAME) ? val(CONFIG.APP_NAME) : "RS FREE VPN";
+  $("#infoCategory").textContent = dash(CONFIG.APP_CATEGORY);
+  $("#infoPlatform").textContent = has(CONFIG.APP_PLATFORM) ? val(CONFIG.APP_PLATFORM) : "Android";
+  $("#infoAndroid").textContent  = dash(CONFIG.SUPPORTED_ANDROID);
+  $("#infoVersion").textContent  = dash(CONFIG.APP_VERSION);
+  $("#infoSize").textContent     = dash(CONFIG.APK_FILE_SIZE);
+  $("#infoUpdated").textContent  = dash(CONFIG.LAST_UPDATED);
+
+  /* ============================================================
+     SCREENSHOTS
+     ============================================================ */
+  const SHOT_DATA = [
+    { url: CONFIG.APP_SCREENSHOT_1_URL, label: "Dashboard" },
+    { url: CONFIG.APP_SCREENSHOT_2_URL, label: "Server List" },
+    { url: CONFIG.APP_SCREENSHOT_3_URL, label: "Connected" },
+    { url: CONFIG.APP_SCREENSHOT_4_URL, label: "Speed Monitor" },
+    { url: CONFIG.APP_SCREENSHOT_5_URL, label: "Settings" },
+    { url: CONFIG.APP_SCREENSHOT_6_URL, label: "Light Theme" }
+  ];
+
+  const shotsGrid = $("#shotsGrid");
+  const validShots = [];
+
+  SHOT_DATA.forEach((shot, i) => {
+    const wrap = document.createElement("div");
+    wrap.className = "shot reveal";
+    wrap.style.transitionDelay = (i * 0.06) + "s";
+    wrap.setAttribute("role", "button");
+    wrap.setAttribute("tabindex", "0");
+    wrap.setAttribute("aria-label", "View screenshot " + (i + 1));
+
+    const frame = document.createElement("div");
+    frame.className = "shot-frame";
+
+    if (has(shot.url)) {
+      const img = document.createElement("img");
+      img.src = val(shot.url);
+      img.alt = "RS FREE VPN app screenshot " + (i + 1) + " — " + shot.label;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.onerror = function () {
+        this.onerror = null;
+        frame.innerHTML = "";
+        frame.appendChild(makePlaceholder(i));
+      };
+      frame.appendChild(img);
+
+      const shotIndex = validShots.length;
+      validShots.push({ url: val(shot.url), label: shot.label, alt: img.alt });
+
+      const open = () => openLightbox(shotIndex);
+      wrap.addEventListener("click", open);
+      wrap.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+      });
+    } else {
+      frame.appendChild(makePlaceholder(i));
+      wrap.addEventListener("click", () => {
+        toast("Screenshot " + (i + 1) + " has not been added yet. Add its URL in the CONFIG section.");
+      });
+      wrap.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toast("Screenshot " + (i + 1) + " has not been added yet.");
+        }
+      });
+    }
+
+    const cap = document.createElement("span");
+    cap.className = "shot-cap";
+    cap.textContent = shot.label;
+
+    wrap.appendChild(frame);
+    wrap.appendChild(cap);
+    shotsGrid.appendChild(wrap);
+  });
+
+  function makePlaceholder(i) {
+    const ph = document.createElement("div");
+    ph.className = "shot-placeholder";
+    ph.innerHTML =
+      '<svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>' +
+      '<span>Screenshot ' + (i + 1) + '<br>Add URL in CONFIG</span>';
+    return ph;
+  }
+
+  /* ---------- Lightbox ---------- */
+  const lightbox = $("#lightbox");
+  const lbImg = $("#lbImg");
+  const lbCap = $("#lbCap");
+  let lbIndex = 0;
+
+  function renderLightbox() {
+    const item = validShots[lbIndex];
+    if (!item) return;
+    lbImg.src = item.url;
+    lbImg.alt = item.alt;
+    lbCap.textContent = item.label + "  •  " + (lbIndex + 1) + " / " + validShots.length;
+  }
+
+  function openLightbox(index) {
+    if (!validShots.length) return;
+    lbIndex = index;
+    renderLightbox();
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function stepLightbox(dir) {
+    if (!validShots.length) return;
+    lbIndex = (lbIndex + dir + validShots.length) % validShots.length;
+    renderLightbox();
+  }
+
+  $("#lbClose").addEventListener("click", closeLightbox);
+  $("#lbPrev").addEventListener("click", () => stepLightbox(-1));
+  $("#lbNext").addEventListener("click", () => stepLightbox(1));
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
+
+  /* Swipe support on the lightbox */
+  let touchStartX = 0;
+  lightbox.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  lightbox.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 55) stepLightbox(dx > 0 ? -1 : 1);
+  }, { passive: true });
+
+  /* ============================================================
+     FEATURES RENDER
+     ============================================================ */
+  const featuresGrid = $("#featuresGrid");
+  FEATURES.forEach((f, i) => {
+    const card = document.createElement("article");
+    card.className = "card feature reveal";
+    card.style.transitionDelay = ((i % 4) * 0.06) + "s";
+    card.innerHTML =
+      '<div class="feature-ico"><svg class="icon" aria-hidden="true"><use href="#' + f.icon + '"/></svg></div>' +
+      '<h3>' + escapeHtml(f.title) + '</h3>' +
+      '<p>' + escapeHtml(f.desc) + '</p>';
+    featuresGrid.appendChild(card);
+  });
+
+  /* ============================================================
+     SERVERS RENDER
+     ============================================================ */
+  const serversGrid = $("#serversGrid");
+  SERVER_LOCATIONS.forEach((s, i) => {
+    const card = document.createElement("article");
+    card.className = "card server reveal";
+    card.style.transitionDelay = ((i % 4) * 0.05) + "s";
+    card.innerHTML =
+      '<span class="server-flag" aria-hidden="true">' + s.flag + '</span>' +
+      '<span class="server-info">' +
+        '<strong>' + escapeHtml(s.country) + '</strong>' +
+        '<span>Location</span>' +
+      '</span>' +
+      '<span class="server-dot" aria-hidden="true"></span>';
+    serversGrid.appendChild(card);
+  });
+
+  /* ============================================================
+     STEPS RENDER
+     ============================================================ */
+  const stepsGrid = $("#stepsGrid");
+  STEPS.forEach((s, i) => {
+    const el = document.createElement("article");
+    el.className = "card step reveal";
+    el.style.transitionDelay = (i * 0.06) + "s";
+    el.innerHTML =
+      '<span class="step-num">' + (i + 1) + '</span>' +
+      '<div class="step-ico"><svg class="icon" aria-hidden="true"><use href="#' + s.icon + '"/></svg></div>' +
+      '<h3>' + escapeHtml(s.title) + '</h3>' +
+      '<p>' + escapeHtml(s.desc) + '</p>';
+    stepsGrid.appendChild(el);
+  });
+
+  /* ============================================================
+     FAQ RENDER + ACCORDION
+     ============================================================ */
+  const faqList = $("#faqList");
+  FAQS.forEach((item, i) => {
+    const wrap = document.createElement("div");
+    wrap.className = "faq-item reveal";
+    wrap.style.transitionDelay = (i * 0.04) + "s";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "faq-q";
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML =
+      '<span>' + escapeHtml(item.q) + '</span>' +
+      '<svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>';
+
+    const answer = document.createElement("div");
+    answer.className = "faq-a";
+    answer.innerHTML = '<div class="faq-a-inner"><p>' + escapeHtml(item.a) + '</p></div>';
+
+    btn.addEventListener("click", () => {
+      const isOpen = wrap.classList.contains("open");
+
+      /* close others */
+      $$(".faq-item.open", faqList).forEach((other) => {
+        if (other === wrap) return;
+        other.classList.remove("open");
+        const q = $(".faq-q", other);
+        const a = $(".faq-a", other);
+        if (q) q.setAttribute("aria-expanded", "false");
+        if (a) a.style.maxHeight = "0px";
+      });
+
+      if (isOpen) {
+        wrap.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        answer.style.maxHeight = "0px";
+      } else {
+        wrap.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        answer.style.maxHeight = answer.scrollHeight + "px";
+      }
+    });
+
+    wrap.appendChild(btn);
+    wrap.appendChild(answer);
+    faqList.appendChild(wrap);
+  });
+
+  /* Recalculate open FAQ height on resize */
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      $$(".faq-item.open", faqList).forEach((item) => {
+        const a = $(".faq-a", item);
+        if (a) a.style.maxHeight = a.scrollHeight + "px";
+      });
+    }, 160);
+  });
+
+  /* ============================================================
+     CONTACT LINKS
+     ============================================================ */
+  const CONTACT_URLS = {
+    telegram: CONFIG.TELEGRAM_URL,
+    contact:  CONFIG.CONTACT_URL,
+    support:  CONFIG.SUPPORT_URL,
+    privacy:  CONFIG.PRIVACY_POLICY_URL,
+    terms:    CONFIG.TERMS_URL
+  };
+
+  const contactGrid = $("#contactGrid");
+  let visibleContacts = 0;
+
+  CONTACT_ITEMS.forEach((item, i) => {
+    const url = val(CONTACT_URLS[item.key]);
+    if (!url) return;                       /* লিংক না থাকলে বাটন দেখাবে না */
+
+    visibleContacts++;
+    const a = document.createElement("a");
+    a.className = "card contact-card reveal";
+    a.href = url;
+    a.target = /^mailto:|^tel:/i.test(url) ? "_self" : "_blank";
+    a.rel = "noopener noreferrer";
+    a.style.transitionDelay = (i * 0.05) + "s";
+    a.innerHTML =
+      '<span class="ico"><svg class="icon" aria-hidden="true"><use href="#' + item.icon + '"/></svg></span>' +
+      '<strong>' + escapeHtml(item.title) + '</strong>' +
+      '<span>' + escapeHtml(item.desc) + '</span>';
+    contactGrid.appendChild(a);
+  });
+
+  if (visibleContacts === 0) {
+    $("#contactEmpty").hidden = false;
+  }
+
+  /* ---------- Footer legal links ---------- */
+  function setupFooterLink(id, url, label) {
+    const el = $(id);
+    if (!el) return;
+    if (has(url)) {
+      el.href = val(url);
+      el.target = /^mailto:|^tel:/i.test(val(url)) ? "_self" : "_blank";
+      el.rel = "noopener noreferrer";
+    } else {
+      el.href = "#";
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        toast(label + " link has not been added yet.");
+      });
+    }
+  }
+  setupFooterLink("#footerPrivacy",  CONFIG.PRIVACY_POLICY_URL, "Privacy Policy");
+  setupFooterLink("#footerTerms",    CONFIG.TERMS_URL,          "Terms & Conditions");
+  setupFooterLink("#footerSupport",  CONFIG.SUPPORT_URL,        "Support");
+  setupFooterLink("#footerTelegram", CONFIG.TELEGRAM_URL,       "Telegram");
+
+  /* ============================================================
+     HEADER BEHAVIOUR
+     ============================================================ */
+  const header = $("#siteHeader");
+  const nav = $("#primaryNav");
+  const hamburger = $("#hamburger");
+
+  function onScroll() {
+    if (window.scrollY > 16) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  function closeMenu() {
+    nav.classList.remove("open");
+    hamburger.classList.remove("open");
+    hamburger.setAttribute("aria-expanded", "false");
+    hamburger.setAttribute("aria-label", "Open menu");
+  }
+
+  hamburger.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    hamburger.classList.toggle("open", isOpen);
+    hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    hamburger.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+  });
+
+  $$("a", nav).forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!nav.classList.contains("open")) return;
+    if (nav.contains(e.target) || hamburger.contains(e.target)) return;
+    closeMenu();
+  });
+
+  /* ---------- Active nav link on scroll ---------- */
+  const navLinks = $$('a[href^="#"]', nav).filter((a) => !a.classList.contains("nav-download"));
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = "#" + entry.target.id;
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+
+    sections.forEach((s) => navObserver.observe(s));
+  }
+
+  /* ============================================================
+     REVEAL ON SCROLL
+     ============================================================ */
+  const revealEls = $$(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("in"));
+  }
+
+  /* ---------- Year ---------- */
+  $("#year").textContent = String(new Date().getFullYear());
+
+  /* ---------- Escape HTML ---------- */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* ============================================================
+     3D GLOBE (Three.js)
+     ============================================================ */
+  function showGlobeFallback() {
+    const wrap = $("#globeCanvasWrap");
+    const fb = $("#globeFallback");
+    if (wrap) wrap.style.display = "none";
+    if (fb) fb.classList.add("show");
+  }
+
+  function loadThreeAndInit() {
+    if (window.THREE) { initGlobe(); return; }
+
+    const script = document.createElement("script");
+    script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+    script.async = true;
+    script.onload = () => {
+      if (window.THREE) initGlobe();
+      else showGlobeFallback();
+    };
+    script.onerror = showGlobeFallback;
+    document.head.appendChild(script);
+  }
+
+  function initGlobe() {
+    const canvas = $("#globeCanvas");
+    const wrap = $("#globeCanvasWrap");
+    if (!canvas || !wrap) { showGlobeFallback(); return; }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance"
+      });
+    } catch (err) {
+      showGlobeFallback();
+      return;
+    }
+
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(0, 0.35, 3.35);
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+
+    const globeGroup = new THREE.Group();
+    scene.add(globeGroup);
+
+    /* ---- Core sphere ---- */
+    const coreGeo = new THREE.SphereGeometry(1, 64, 48);
+    const coreMat = new THREE.MeshBasicMaterial({
+      color: 0x04202e,
+      transparent: true,
+      opacity: 0.92
+    });
+    globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
+
+    /* ---- Atmosphere shell ---- */
+    const atmoGeo = new THREE.SphereGeometry(1.075, 48, 32);
+    const atmoMat = new THREE.MeshBasicMaterial({
+      color: 0x00e5ff,
+      transparent: true,
+      opacity: 0.06,
+      side: THREE.BackSide
+    });
+    globeGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
+
+    /* ---- Lat / Long wireframe ---- */
+    const lineMat = new THREE.LineBasicMaterial({
+      color: 0x00e5ff,
+      transparent: true,
+      opacity: 0.24
+    });
+
+    const SEG = isMobile ? 56 : 84;
+    const latStep = 18;
+    const lonStep = 18;
+
+    for (let lat = -80; lat <= 80; lat += latStep) {
+      const r = Math.cos(lat * Math.PI / 180);
+      const y = Math.sin(lat * Math.PI / 180);
+      const pts = [];
+      for (let i = 0; i <= SEG; i++) {
+        const t = (i / SEG) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(t) * r, y, Math.sin(t) * r));
+      }
+      globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
+    }
+
+    for (let lon = 0; lon < 360; lon += lonStep) {
+      const lonRad = lon * Math.PI / 180;
+      const pts = [];
+      for (let i = 0; i <= SEG; i++) {
+        const phi = (i / SEG) * Math.PI * 2 - Math.PI / 2;
+        pts.push(new THREE.Vector3(
+          Math.cos(phi) * Math.cos(lonRad),
+          Math.sin(phi),
+          Math.cos(phi) * Math.sin(lonRad)
+        ));
+      }
+      globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
+    }
+
+    /* ---- Orbital rings ---- */
+    function makeRing(radius, color, opacity, tiltX, tiltZ) {
+      const geo = new THREE.TorusGeometry(radius, 0.0045, 8, 128);
+      const mat = new THREE.MeshBasicMaterial({
+        color: color, transparent: true, opacity: opacity
+      });
+      const ring = new THREE.Mesh(geo, mat);
+      ring.rotation.x = tiltX;
+      ring.rotation.z = tiltZ;
+      return ring;
+    }
+
+    const ringA = makeRing(1.28, 0x00e5ff, 0.42, Math.PI / 2.1, 0.30);
+    const ringB = makeRing(1.46, 0x00ff55, 0.26, Math.PI / 1.7, -0.42);
+    globeGroup.add(ringA, ringB);
+
+    /* ---- lat/lon to vector ---- */
+    function latLonToVec3(lat, lon, radius) {
+      const phi = (90 - lat) * Math.PI / 180;
+      const theta = (lon + 180) * Math.PI / 180;
+      return new THREE.Vector3(
+        -radius * Math.sin(phi) * Math.cos(theta),
+         radius * Math.cos(phi),
+         radius * Math.sin(phi) * Math.sin(theta)
+      );
+    }
+
+    /* ---- Server pins ---- */
+    const pinGroup = new THREE.Group();
+    globeGroup.add(pinGroup);
+    const pins = [];
+
+    const pinMatGreen = new THREE.MeshBasicMaterial({ color: 0x00ff55, transparent: true, opacity: 0.95 });
+    const pinMatCyan  = new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.95 });
+    const pinGeo = new THREE.SphereGeometry(0.021, 12, 12);
+
+    SERVER_LOCATIONS.forEach((loc, i) => {
+      const pos = latLonToVec3(loc.lat, loc.lon, 1.012);
+      const pin = new THREE.Mesh(pinGeo, i % 2 === 0 ? pinMatGreen : pinMatCyan);
+      pin.position.copy(pos);
+      pinGroup.add(pin);
+      pins.push({ mesh: pin, base: 1, phase: Math.random() * Math.PI * 2 });
+
+      /* faint halo ring around pin */
+      const haloGeo = new THREE.RingGeometry(0.030, 0.040, 20);
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: i % 2 === 0 ? 0x00ff55 : 0x00e5ff,
+        transparent: true, opacity: 0.38, side: THREE.DoubleSide
+      });
+      const halo = new THREE.Mesh(haloGeo, haloMat);
+      halo.position.copy(pos.clone().multiplyScalar(1.008));
+      halo.lookAt(0, 0, 0);
+      pinGroup.add(halo);
+    });
+
+    /* ---- Connection arcs ---- */
+    const arcGroup = new THREE.Group();
+    globeGroup.add(arcGroup);
+    const arcMeshes = [];
+
+    const arcPairs = isMobile ? 4 : 6;
+    for (let i = 1; i <= arcPairs; i++) {
+      const a = SERVER_LOCATIONS[0];
+      const b = SERVER_LOCATIONS[i % SERVER_LOCATIONS.length];
+      if (!a || !b || a === b) continue;
+
+      const start = latLonToVec3(a.lat, a.lon, 1.012);
+      const end = latLonToVec3(b.lat, b.lon, 1.012);
+      const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(1.42);
+
+      const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+      const points = curve.getPoints(50);
+      const geo = new THREE.BufferGeometry().setFromPoints(points);
+      const mat = new THREE.LineBasicMaterial({
+        color: 0x00ff55,
+        transparent: true,
+        opacity: 0.42
+      });
+      const line = new THREE.Line(geo, mat);
+      arcGroup.add(line);
+      arcMeshes.push({ mesh: line, phase: i * 0.7 });
+    }
+
+    /* ---- Ambient particles ---- */
+    const particleCount = isMobile ? 260 : 620;
+    const particlePositions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      const r = 1.25 + Math.random() * 0.95;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      particlePositions[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+      particlePositions[i * 3 + 1] = r * Math.cos(phi);
+      particlePositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0x00e5ff,
+      size: isMobile ? 0.012 : 0.010,
+      transparent: true,
+      opacity: 0.72,
+      sizeAttenuation: true
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    /* ---- Resize ---- */
+    function resize() {
+      const w = wrap.clientWidth || 400;
+      const h = wrap.clientHeight || 400;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(resize);
+      ro.observe(wrap);
+    } else {
+      window.addEventListener("resize", resize);
+    }
+
+    /* ---- Mouse parallax ---- */
+    let pointerX = 0;
+    let pointerY = 0;
+    let targetX = 0;
+    let targetY = 0;
+
+    if (!isMobile && !reduceMotion) {
+      window.addEventListener("mousemove", (e) => {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+        targetY = (e.clientY / window.innerHeight - 0.5) * 0.35;
+      }, { passive: true });
+    }
+
+    /* ---- Visibility ---- */
+    let visible = true;
+    if ("IntersectionObserver" in window) {
+      const visObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { visible = entry.isIntersecting; });
+      }, { threshold: 0.02 });
+      visObserver.observe(wrap);
+    }
+
+    /* ---- Animate ---- */
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!visible) return;
+
+      const t = clock.getElapsedTime();
+
+      if (!reduceMotion) {
+        globeGroup.rotation.y = t * 0.11;
+        particles.rotation.y = -t * 0.035;
+        particles.rotation.x = Math.sin(t * 0.15) * 0.08;
+
+        ringA.rotation.z = 0.30 + Math.sin(t * 0.4) * 0.06;
+        ringB.rotation.z = -0.42 - Math.cos(t * 0.32) * 0.06;
+
+        pins.forEach((p) => {
+          const s = 1 + Math.sin(t * 2.1 + p.phase) * 0.34;
+          p.mesh.scale.setScalar(s);
+        });
+
+        arcMeshes.forEach((a) => {
+          a.mesh.material.opacity = 0.22 + Math.abs(Math.sin(t * 0.9 + a.phase)) * 0.42;
+        });
+
+        pointerX += (targetX - pointerX) * 0.05;
+        pointerY += (targetY - pointerY) * 0.05;
+        scene.rotation.y = pointerX;
+        scene.rotation.x = pointerY;
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  }
+
+  /* Start globe after the page has painted */
+  if (document.readyState === "complete") {
+    setTimeout(loadThreeAndInit, 120);
+  } else {
+    window.addEventListener("load", () => setTimeout(loadThreeAndInit, 120));
+  }
+
+  /* ============================================================
+     SMOOTH ANCHOR SCROLL (with sticky-header offset fallback)
+     ============================================================ */
+  $$('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      if (!href || href === "#") return;
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      const isDownloadLink = link.classList.contains("js-download");
+      if (isDownloadLink && !has(apkUrl)) return; /* toast handles it */
+
+      e.preventDefault();
+      const headerH = header ? header.offsetHeight : 0;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 14;
+
+      window.scrollTo({
+        top: top < 0 ? 0 : top,
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+
+      if (history.replaceState) history.replaceState(null, "", href);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
